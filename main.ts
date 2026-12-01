@@ -22,12 +22,19 @@ const LINE =
   "Investors, meet MuteMic: the conference mic that only switches on when nobody is speaking, so your meetings are finally recorded in perfect silence, billed at $49 a month.";
 
 // The gate allows 1 to 200 characters of UTF-8 text, not only
-// whitespace, in a single line.
-if (LINE.length < 1 || LINE.length > 200 || LINE.trim().length === 0) {
-  throw new Error(`Line is ${LINE.length} characters; the gate needs 1-200.`);
+// whitespace, in a single line. Count code points, not UTF-16 code
+// units, so the check matches the gate even for non-ASCII text.
+const chars = [...LINE].length;
+if (chars < 1 || chars > 200 || LINE.trim().length === 0) {
+  throw new Error(`Line is ${chars} characters; the gate needs 1-200.`);
 }
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("Line must be a single line with no newline characters.");
+}
+// No control characters: the gate counts visible text, and a stray
+// control byte would silently change what the judge reads.
+if (/[\u0000-\u001F\u007F]/.test(LINE)) {
+  throw new Error("Line must not contain control characters.");
 }
 // One clean sentence: a single terminal period, no second sentence
 // hiding behind another full stop, and no padded double spaces.
