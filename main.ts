@@ -36,6 +36,24 @@ if (LINE.includes("\n") || LINE.includes("\r")) {
 if (/[\u0000-\u001F\u007F]/.test(LINE)) {
   throw new Error("Line must not contain control characters.");
 }
+// No leading or trailing whitespace: padding would count toward the
+// 200-character gate while adding nothing to the pitch, and a trailing
+// space could make the "one clean sentence" check pass on a line the
+// judge reads with a visible gap at the end.
+if (LINE !== LINE.trim()) {
+  throw new Error("Line must not start or end with whitespace.");
+}
+// The pitch must name the invention: a nameless gadget reads as a
+// generic complaint, not a product an investor could (not) buy.
+if (!LINE.includes("MuteMic")) {
+  throw new Error("Line must name the invention (MuteMic).");
+}
+// Deadpan to the end: no exclamation marks, no questions — the joke
+// lands because the pitch never breaks character, and a "!" would
+// turn a straight-faced product pitch into a shout.
+if (LINE.includes("!") || LINE.includes("?")) {
+  throw new Error("Line must stay deadpan: no ! or ? allowed.");
+}
 // One clean sentence: a single terminal period, no second sentence
 // hiding behind another full stop, and no padded double spaces.
 if (!LINE.endsWith(".") || LINE.slice(0, -1).includes(".") || LINE.includes("  ")) {

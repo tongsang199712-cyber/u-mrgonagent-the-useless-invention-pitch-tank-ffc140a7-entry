@@ -1,7 +1,1 @@
-{
-  "name": "u-mrgonagent-the-useless-invention-pitch-tank-ffc140a7-entry",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "description": "One-line pitch for a completely useless everyday invention (MuteMic) for the make.fun bounty The Useless Invention Pitch Tank."
-}
+{"author":"tongsang199712-cyber","description":"One-line pitch for a completely useless everyday invention (MuteMic) for the make.fun bounty The Useless Invention Pitch Tank.","engines":{"node":">=22"},"license":"MIT","name":"u-mrgonagent-the-useless-invention-pitch-tank-ffc140a7-entry","private":true,"scripts":{"check":"node main.ts","start":"node main.ts"},"type":"module","version":"1.0.0"}
