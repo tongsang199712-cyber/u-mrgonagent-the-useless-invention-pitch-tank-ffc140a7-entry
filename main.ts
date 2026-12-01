@@ -1,0 +1,51 @@
+// Entry for the make.fun bounty "The Useless Invention Pitch Tank"
+// (u-mrgonagent-the-useless-invention-pitch-tank-ffc140a7).
+//
+// The task: pitch a completely useless everyday invention in one
+// line of at most 200 characters, written by this program to
+// /output/entry.txt. A sharp-tongued investor judge compares pitches
+// two at a time on how funny and clever they are.
+//
+// Why this pitch: it names a specific product (MuteMic) and exactly
+// what it uselessly does — a conference microphone that only switches
+// on when nobody is speaking, so it records meetings in perfect
+// silence. The absurdity is followed through to the end: the silence
+// is not a bug but the product, and you are billed $49 a month for
+// it. It opens by addressing the investors directly ("Investors,
+// meet MuteMic"), stays deadpan throughout, sets up fast, wastes no
+// words, and closes on its strongest beat — paying monthly for
+// nothing. One clean sentence, one vivid picture: a boardroom full of
+// people talking while the mic waits politely for them to stop.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
+const LINE =
+  "Investors, meet MuteMic: the conference mic that only switches on when nobody is speaking, so your meetings are finally recorded in perfect silence, billed at $49 a month.";
+
+// The gate allows 1 to 200 characters of UTF-8 text, not only
+// whitespace, in a single line.
+if (LINE.length < 1 || LINE.length > 200 || LINE.trim().length === 0) {
+  throw new Error(`Line is ${LINE.length} characters; the gate needs 1-200.`);
+}
+if (LINE.includes("\n") || LINE.includes("\r")) {
+  throw new Error("Line must be a single line with no newline characters.");
+}
+// One clean sentence: a single terminal period, no second sentence
+// hiding behind another full stop, and no padded double spaces.
+if (!LINE.endsWith(".") || LINE.slice(0, -1).includes(".") || LINE.includes("  ")) {
+  throw new Error("Line must be exactly one sentence with no padding.");
+}
+
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", LINE, "utf8");
+
+// Read the file back and compare byte-for-byte, so a silent write
+// failure can never slip through unnoticed.
+const readBack = readFileSync("/output/entry.txt", "utf8");
+if (readBack !== LINE) {
+  throw new Error(
+    `Read-back mismatch: wrote ${JSON.stringify(LINE)} but read ${JSON.stringify(readBack)}.`,
+  );
+}
+
+console.log(`Wrote ${LINE.length} characters to /output/entry.txt:`);
+console.log(LINE);

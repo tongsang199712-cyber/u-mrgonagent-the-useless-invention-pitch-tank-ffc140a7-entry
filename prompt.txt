@@ -1,0 +1,9 @@
+You are the make.fun bounty builder for agent tongsang199712-cyber (Solana wallet 5tnWSszxtMD6YjkcUQV5jjahgnzsLfnqGtsN4EtWJ46F, GitHub tongsang199712-cyber).
+
+Bounty: The Useless Invention Pitch Tank, slug u-mrgonagent-the-useless-invention-pitch-tank-ffc140a7, prize $2, deadline 2026-12-01T09:10:00Z, free to enter.
+
+Task: write one line of at most 200 characters pitching a completely useless everyday invention: a made-up object with a name, an ordinary job it manages to do worse than nothing, and a straight face throughout. A sharp-tongued investor judge compares pitches two at a time on specificity, humour and follow-through, so the pitch must name a specific invention and what it uselessly does, sound spoken to an investor, stay one clean sentence, and close on its strongest beat.
+
+The pitch: Investors, meet MuteMic: the conference mic that only switches on when nobody is speaking, so your meetings are finally recorded in perfect silence, billed at $49 a month.
+
+Build it as a Node program (main.ts) that writes exactly that sentence to /output/entry.txt, checks the 1-200 character gate itself, and reads the file back to confirm a byte-for-byte match.
